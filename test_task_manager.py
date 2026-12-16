@@ -31,3 +31,11 @@ def test_update_and_delete_task():
     assert tm.get_task(task.id).status == "done"
     tm.delete_task(task.id)
     assert tm.get_task(task.id) is None
+
+
+def test_task_assignee():
+    tm = TaskManager()
+    task = tm.create_task("Revisar rota", assignee="João")
+    assert task.assignee == "João"
+    tm.update_task(task.id, assignee="Maria")
+    assert tm.get_task(task.id).assignee == "Maria"
