@@ -13,6 +13,7 @@ críticas e monitoramento do desempenho da equipe.
 
 ## Metodologia
 - Kanban no GitHub Projects (colunas: A Fazer, Em Progresso, Concluído).
+- Simulação de iterações Scrum (Sprint 1: CRUD básico; Sprint 2: CI; Sprint 3: mudança de escopo).
 
 ## Mudança de Escopo
 
@@ -21,7 +22,6 @@ críticas e monitoramento do desempenho da equipe.
 **Justificativa:** Foi adicionado o campo `assignee` (responsável) ao modelo de Tarefa, permitindo visualizar quem está responsável por cada tarefa em tempo real.
 
 **Impacto:** Mudança aditiva, não quebra funcionalidades existentes. Os testes foram atualizados para cobrir o novo campo.
-- Simulação de iterações Scrum (Sprint 1: CRUD básico; Sprint 2: CI; Sprint 3: mudança de escopo).
 
 ## Como executar
 ```bash
