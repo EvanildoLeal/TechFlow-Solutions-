@@ -1,6 +1,7 @@
 """
 Módulo principal do sistema de gerenciamento de tarefas ágil.
 Implementa o modelo de Tarefa e as operações CRUD.
+Inclui o campo 'assignee' (responsável) adicionado na mudança de escopo.
 """
 
 VALID_STATUS = {"todo", "doing", "done"}
@@ -9,7 +10,8 @@ VALID_PRIORITIES = {"low", "medium", "high"}
 
 class Task:
     """Representa uma tarefa no sistema."""
-    def __init__(self, task_id, title, description, status, priority):
+
+    def __init__(self, task_id, title, description, status, priority, assignee=""):
         if not title or not title.strip():
             raise ValueError("O título da tarefa é obrigatório.")
         if status not in VALID_STATUS:
@@ -22,6 +24,7 @@ class Task:
         self.description = description or ""
         self.status = status
         self.priority = priority
+        self.assignee = assignee or ""
 
     def to_dict(self):
         return {
@@ -30,17 +33,19 @@ class Task:
             "description": self.description,
             "status": self.status,
             "priority": self.priority,
+            "assignee": self.assignee,
         }
 
 
 class TaskManager:
     """Gerencia a coleção de tarefas em memória (CRUD)."""
+
     def __init__(self):
         self.tasks = {}
         self._next_id = 1
 
-    def create_task(self, title, description="", status="todo", priority="medium"):
-        task = Task(self._next_id, title, description, status, priority)
+    def create_task(self, title, description="", status="todo", priority="medium", assignee=""):
+        task = Task(self._next_id, title, description, status, priority, assignee)
         self.tasks[task.id] = task
         self._next_id += 1
         return task
@@ -69,6 +74,8 @@ class TaskManager:
             if kwargs["priority"] not in VALID_PRIORITIES:
                 raise ValueError(f"Prioridade inválida: {kwargs['priority']}")
             task.priority = kwargs["priority"]
+        if "assignee" in kwargs:
+            task.assignee = kwargs["assignee"] or ""
         return task
 
     def delete_task(self, task_id):
